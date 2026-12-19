@@ -1,0 +1,585 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cleaning Data</title><style>
+*{box-sizing:border-box} body{margin:0;background:#f4f6f6;color:#183349;font:17px/1.6 'Segoe UI',Arial,sans-serif}
+header{background:#142e44;color:white;border-top:6px solid #26b699}main,.inner{max-width:1050px;margin:auto;padding:25px 5%}
+.inner{padding-top:42px;padding-bottom:46px}header b,label{color:#78e2c9;letter-spacing:.12em;font-size:13px;font-weight:bold;text-transform:uppercase}
+h1,h2{letter-spacing:-.03em;line-height:1.14}h1{font-size:clamp(30px,5vw,45px);margin:.35em 0 .45em}h2{font-size:26px}
+header p{max-width:78ch;margin:.7em 0 0;color:#deedf2}header strong{color:#fff}
+section{background:white;margin-bottom:28px;border:1px solid #d9e4e7;border-radius:12px;padding:clamp(14px,4vw,36px);overflow:hidden}
+a{color:#066f6b;text-decoration-thickness:1px;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:6px 17px;margin-bottom:26px;font-size:14px}
+pre,table{font-size:14px;font-variant-numeric:tabular-nums} pre{overflow:auto;padding:16px;background:#eef4f6;line-height:1.6;border-radius:6px}
+table{width:100%;border-collapse:collapse;text-align:left;margin:6px 0 18px}td,th{border:0;padding:8px 10px;vertical-align:top}
+th{text-align:left;color:#24485b;background:#e7f0f2}tbody tr:nth-child(even){background:#f5f8f9}
+h2{margin-top:0}img{display:block;width:auto;max-width:100%;margin:12px auto 14px}summary{font-weight:600;cursor:pointer;color:#066f6b}details{margin:15px 0}
+.out{overflow-x:auto}.result{border-left:3px solid #078074;background:#eff8f5;padding:10px 17px;margin:16px 0 8px}
+.result p{margin:5px 0}.stream{white-space:pre-wrap;font-size:15px;color:#234d62;font-weight:600}
+li{margin-bottom:9px}.top{float:right;font-size:14px}.toc{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:bold}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#193349}header *{color:#193349!important}nav,.top,details{display:none}section{border:none;padding:0}img,table{break-inside:avoid}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body id="top"><header><div class="inner"><b>OIBSIP &nbsp; / &nbsp; Task 03</b><h1>Cleaning Data</h1>
+<p><strong>Prajwal Sunilkumar Mali</strong>  /  Data Analytics  /  Level 1, Task 3</p>
+<p><strong>Can we repair an export without losing high-value sales?</strong></p>
+<p>This exercise uses Microsoft’s AdventureWorks sample, restricted to USD internet sales in 2013. Errors were added deliberately to test the cleaning process. The final check compares all recovered lines with a fingerprint of the undamaged sample.</p></div></header><main><p class="toc">Notebook contents</p><nav><a href="#step1">01   Inspect the export</a><a href="#step2">02   Measure the damage</a><a href="#step3">03   Separate extra copies and invalid sales</a><a href="#step4">04   Recover verified values</a><a href="#step5">05   Investigate outliers</a><a href="#step6">06   Verify and export</a></nav><section id="step1"><h2>01   Inspect the export</h2>
+<p>Each row should represent one item on an order. Line IDs must be unique. Several lines may share an order ID. Read the IDs as text so leading zeroes survive.</p><details><summary>Show Python code</summary><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mtick</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+
+<span class="c1"># The notebook runs from the task folder or from the root of OIBSIP.</span>
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s1">'DataAnalytics-L1-CleaningData'</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="n">HERE</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s1">'DataAnalytics-L1-CleaningData'</span>
+<span class="n">DATA</span><span class="p">,</span> <span class="n">OUT</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s1">'data'</span><span class="p">,</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s1">'outputs'</span>
+<span class="n">OUT</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'line_id'</span><span class="p">,</span> <span class="s1">'order_id'</span><span class="p">,</span> <span class="s1">'customer_id'</span><span class="p">,</span> <span class="s1">'product'</span><span class="p">]</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s1">'sales_export.csv'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="s1">'string'</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">})</span>
+<span class="n">buyers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s1">'buyers.csv'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">'customer_id'</span><span class="p">:</span> <span class="s1">'string'</span><span class="p">})</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'customer_id'</span><span class="p">)</span>
+<span class="n">catalogue</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s1">'catalogue.csv'</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'product'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">buyers</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">catalogue</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_unique</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> lines, </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1"> fields, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">buyers</span><span class="p">)</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> buyers, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">catalogue</span><span class="p">)</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> products'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</details><pre class="stream">28,958 lines, 10 fields, 10,626 buyers, 102 products</pre><div class="out"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>line_id</th>
+      <th>order_id</th>
+      <th>order_date</th>
+      <th>customer_id</th>
+      <th>age</th>
+      <th>gender</th>
+      <th>product</th>
+      <th>category</th>
+      <th>sales_usd</th>
+      <th>cost_usd</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>SO72248-02</td>
+      <td>SO72248</td>
+      <td>2013-12-03</td>
+      <td>17811</td>
+      <td>41</td>
+      <td>Female</td>
+      <td>AWC Logo Cap</td>
+      <td>Clothing</td>
+      <td>8.99</td>
+      <td>6.9223</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>SO56346-01</td>
+      <td>SO56346</td>
+      <td>2013-04-17</td>
+      <td>23469</td>
+      <td>38</td>
+      <td>Female</td>
+      <td>ML Mountain Tire</td>
+      <td>Accessories</td>
+      <td>29.99</td>
+      <td>11.2163</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>SO72221-02</td>
+      <td>SO72221</td>
+      <td>2013-12-03</td>
+      <td>16471</td>
+      <td>94</td>
+      <td>Female</td>
+      <td>Road Tire Tube</td>
+      <td>Accessories</td>
+      <td>3.99</td>
+      <td>1.4923</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="result"><p>Two compact reference tables hold verified buyer and product attributes from the original sample. They contain no names, addresses or contact details.</p></div><a class="top" href="#top">Back to top ↑</a></section><section id="step2"><h2>02   Measure the damage</h2>
+<p>Compare the inferred types with a declared schema. Measure missing values separately from invalid entries. Parse only the known date formats, ISO and day/month/year. This makes 04/05/2013 unambiguously 4 May.</p><details><summary>Show Python code</summary><div class="highlight"><pre><span></span><span class="n">expected</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="s1">'string'</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">}</span>
+<span class="n">expected</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">order_date</span><span class="o">=</span><span class="s1">'datetime64[ns]'</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="s1">'int64'</span><span class="p">,</span> <span class="n">gender</span><span class="o">=</span><span class="s1">'category'</span><span class="p">,</span>
+                <span class="n">category</span><span class="o">=</span><span class="s1">'category'</span><span class="p">,</span> <span class="n">sales_usd</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">,</span> <span class="n">cost_usd</span><span class="o">=</span><span class="s1">'float64'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dates</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="n">iso</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+    <span class="n">dmy</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'</span><span class="si">%d</span><span class="s1">/%m/%Y'</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">iso</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">dmy</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'string'</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[$,]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                         <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'float64'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">years</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'string'</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' yrs'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">quality</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+    <span class="n">checks</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'line_id'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">line_id</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s1">'SO[0-9]</span><span class="si">{5}</span><span class="s1">-[0-9]</span><span class="si">{2}</span><span class="s1">'</span><span class="p">),</span>
+        <span class="s1">'order_id'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">order_id</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s1">'SO[0-9]</span><span class="si">{5}</span><span class="s1">'</span><span class="p">),</span>
+        <span class="s1">'order_date'</span><span class="p">:</span> <span class="n">dates</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">order_date</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">2013</span><span class="p">),</span>
+        <span class="s1">'customer_id'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">customer_id</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">buyers</span><span class="o">.</span><span class="n">index</span><span class="p">),</span>
+        <span class="s1">'age'</span><span class="p">:</span> <span class="n">years</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">age</span><span class="p">)</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">110</span><span class="p">),</span>
+        <span class="s1">'gender'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">gender</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'Female'</span><span class="p">,</span> <span class="s1">'Male'</span><span class="p">]),</span>
+        <span class="s1">'product'</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="s1">'product'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">catalogue</span><span class="o">.</span><span class="n">index</span><span class="p">),</span>
+        <span class="s1">'category'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">catalogue</span><span class="o">.</span><span class="n">category</span><span class="p">),</span>
+        <span class="s1">'sales_usd'</span><span class="p">:</span> <span class="n">price</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">sales_usd</span><span class="p">)</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+        <span class="s1">'cost_usd'</span><span class="p">:</span> <span class="n">price</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">cost_usd</span><span class="p">)</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">audit</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'nulls'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'actual'</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
+                          <span class="s1">'target'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">expected</span><span class="p">)})</span>
+    <span class="n">audit</span><span class="p">[</span><span class="s1">'type_ok'</span><span class="p">]</span> <span class="o">=</span> <span class="n">audit</span><span class="o">.</span><span class="n">actual</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">audit</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+    <span class="n">audit</span><span class="p">[</span><span class="s1">'invalid_non_null'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+        <span class="n">col</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">good</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">good</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">})</span>
+    <span class="k">return</span> <span class="n">audit</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+
+<span class="n">before</span> <span class="o">=</span> <span class="n">quality</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Exact duplicate rows: </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">before</span><span class="p">)</span>
+<span class="n">before</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'quality_before.csv'</span><span class="p">)</span>
+</pre></div>
+</details><pre class="stream">Exact duplicate rows: 140</pre><div class="out"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>nulls</th>
+      <th>actual</th>
+      <th>target</th>
+      <th>type_ok</th>
+      <th>invalid_non_null</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>line_id</th>
+      <td>0</td>
+      <td>string</td>
+      <td>string</td>
+      <td>True</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>order_id</th>
+      <td>0</td>
+      <td>string</td>
+      <td>string</td>
+      <td>True</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>order_date</th>
+      <td>0</td>
+      <td>object</td>
+      <td>datetime64[ns]</td>
+      <td>False</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>customer_id</th>
+      <td>8</td>
+      <td>string</td>
+      <td>string</td>
+      <td>True</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>80</td>
+      <td>object</td>
+      <td>int64</td>
+      <td>False</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>gender</th>
+      <td>45</td>
+      <td>object</td>
+      <td>category</td>
+      <td>False</td>
+      <td>830</td>
+    </tr>
+    <tr>
+      <th>product</th>
+      <td>0</td>
+      <td>string</td>
+      <td>string</td>
+      <td>True</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>category</th>
+      <td>96</td>
+      <td>object</td>
+      <td>category</td>
+      <td>False</td>
+      <td>390</td>
+    </tr>
+    <tr>
+      <th>sales_usd</th>
+      <td>8</td>
+      <td>object</td>
+      <td>float64</td>
+      <td>False</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>cost_usd</th>
+      <td>75</td>
+      <td>float64</td>
+      <td>float64</td>
+      <td>True</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="result"><p>There are 312 empty cells and 140 repeated rows. The type check catches text in the sales and age fields. The label checks catch inconsistent case and spacing.</p></div><a class="top" href="#top">Back to top ↑</a></section><section id="step3"><h2>03   Separate extra copies and invalid sales</h2>
+<p>Remove only exact duplicates. Keep one copy and check for conflicting versions of each key. Save unresolvable records with their original fields and reasons.</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Missing or invalid data rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line, order, buyer and product</td>
+<td>Set aside missing or unknown identifiers. Guessing could assign a sale to someone else.</td>
+</tr>
+<tr>
+<td>Date and sales</td>
+<td>Set aside impossible dates, missing or non-positive sales and dates outside 2013. This export contains only purchases. An estimate would change revenue.</td>
+</tr>
+<tr>
+<td>Age and gender</td>
+<td>Use the matching buyer ID. Demographic averages could misrepresent individuals.</td>
+</tr>
+<tr>
+<td>Product category and cost</td>
+<td>Use the product lookup. Each product has one cost in this snapshot. Stop for review on any unresolved conflict.</td>
+</tr>
+</tbody>
+</table><details><summary>Show Python code</summary><div class="highlight"><pre><span></span><span class="n">work</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">duplicates</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">work</span><span class="o">.</span><span class="n">line_id</span><span class="o">.</span><span class="n">is_unique</span><span class="p">,</span> <span class="s1">'Review conflicting versions of a line before continuing.'</span>
+<span class="n">work</span><span class="p">[</span><span class="s1">'order_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">dates</span><span class="p">(</span><span class="n">work</span><span class="o">.</span><span class="n">order_date</span><span class="p">)</span>
+<span class="n">work</span><span class="p">[</span><span class="s1">'sales_usd'</span><span class="p">]</span> <span class="o">=</span> <span class="n">price</span><span class="p">(</span><span class="n">work</span><span class="o">.</span><span class="n">sales_usd</span><span class="p">)</span>
+<span class="n">work</span><span class="p">[</span><span class="s1">'cost_usd'</span><span class="p">]</span> <span class="o">=</span> <span class="n">price</span><span class="p">(</span><span class="n">work</span><span class="o">.</span><span class="n">cost_usd</span><span class="p">)</span>
+<span class="n">work</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span> <span class="o">=</span> <span class="n">years</span><span class="p">(</span><span class="n">work</span><span class="o">.</span><span class="n">age</span><span class="p">)</span>
+<span class="n">work</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">=</span> <span class="n">work</span><span class="o">.</span><span class="n">gender</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+    <span class="p">{</span><span class="s1">'m'</span><span class="p">:</span> <span class="s1">'Male'</span><span class="p">,</span> <span class="s1">'male'</span><span class="p">:</span> <span class="s1">'Male'</span><span class="p">,</span> <span class="s1">'f'</span><span class="p">:</span> <span class="s1">'Female'</span><span class="p">,</span> <span class="s1">'female'</span><span class="p">:</span> <span class="s1">'Female'</span><span class="p">})</span>
+<span class="n">work</span><span class="p">[</span><span class="s1">'category'</span><span class="p">]</span> <span class="o">=</span> <span class="n">work</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+
+<span class="n">invalid</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'bad_key'</span><span class="p">:</span> <span class="o">~</span><span class="p">(</span><span class="n">work</span><span class="o">.</span><span class="n">line_id</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s1">'SO[0-9]</span><span class="si">{5}</span><span class="s1">-[0-9]</span><span class="si">{2}</span><span class="s1">'</span><span class="p">)</span> <span class="o">&amp;</span>
+                 <span class="n">work</span><span class="o">.</span><span class="n">line_id</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">7</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">work</span><span class="o">.</span><span class="n">order_id</span><span class="p">))</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">),</span>
+    <span class="s1">'unknown_buyer'</span><span class="p">:</span> <span class="o">~</span><span class="n">work</span><span class="o">.</span><span class="n">customer_id</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">buyers</span><span class="o">.</span><span class="n">index</span><span class="p">),</span>
+    <span class="s1">'unknown_product'</span><span class="p">:</span> <span class="o">~</span><span class="n">work</span><span class="p">[</span><span class="s1">'product'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">catalogue</span><span class="o">.</span><span class="n">index</span><span class="p">),</span>
+    <span class="s1">'bad_date'</span><span class="p">:</span> <span class="n">work</span><span class="o">.</span><span class="n">order_date</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">|</span> <span class="n">work</span><span class="o">.</span><span class="n">order_date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">ne</span><span class="p">(</span><span class="mi">2013</span><span class="p">),</span>
+    <span class="s1">'missing_sales'</span><span class="p">:</span> <span class="n">work</span><span class="o">.</span><span class="n">sales_usd</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span>
+    <span class="s1">'nonpositive_sales'</span><span class="p">:</span> <span class="n">work</span><span class="o">.</span><span class="n">sales_usd</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="p">})</span>
+<span class="n">bad_rows</span> <span class="o">=</span> <span class="n">invalid</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rejected</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">work</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">bad_rows</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">rejected</span><span class="p">[</span><span class="s1">'reason'</span><span class="p">]</span> <span class="o">=</span> <span class="n">invalid</span><span class="p">[</span><span class="n">bad_rows</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">row</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rejected</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'quarantine.csv'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">work</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">bad_rows</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">duplicates</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> extra copies removed. </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rejected</span><span class="p">)</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> lines set aside.'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">rejected</span><span class="o">.</span><span class="n">reason</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">'rows'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span>
+</pre></div>
+</details><pre class="stream">140 extra copies removed. 32 lines set aside.</pre><div class="out"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rows</th>
+    </tr>
+    <tr>
+      <th>reason</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>nonpositive_sales</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>unknown_buyer</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>missing_sales</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>bad_date</th>
+      <td>8</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="result"><p>The 32 quarantined lines fall into four equal groups. Keeping a separate file lets a reviewer trace each decision without altering the original input.</p></div><a class="top" href="#top">Back to top ↑</a></section><section id="step4"><h2>04   Recover verified values</h2>
+<p>Use one lookup key per field. Confirm that each known value agrees with the reference before filling a gap. Convert the repaired fields to their intended data types.</p><details><summary>Show Python code</summary><div class="highlight"><pre><span></span><span class="n">clean</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span> <span class="o">=</span> <span class="n">clean</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">clean</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">110</span><span class="p">))</span>
+<span class="n">clean</span><span class="p">[</span><span class="s1">'cost_usd'</span><span class="p">]</span> <span class="o">=</span> <span class="n">clean</span><span class="o">.</span><span class="n">cost_usd</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">clean</span><span class="o">.</span><span class="n">cost_usd</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">fixes</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">master</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'age'</span><span class="p">,</span> <span class="s1">'customer_id'</span><span class="p">,</span> <span class="n">buyers</span><span class="p">),</span> <span class="p">(</span><span class="s1">'gender'</span><span class="p">,</span> <span class="s1">'customer_id'</span><span class="p">,</span> <span class="n">buyers</span><span class="p">),</span>
+                           <span class="p">(</span><span class="s1">'cost_usd'</span><span class="p">,</span> <span class="s1">'product'</span><span class="p">,</span> <span class="n">catalogue</span><span class="p">),</span> <span class="p">(</span><span class="s1">'category'</span><span class="p">,</span> <span class="s1">'product'</span><span class="p">,</span> <span class="n">catalogue</span><span class="p">)]:</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">clean</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">master</span><span class="p">[</span><span class="n">field</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">reference</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="sa">f</span><span class="s1">'Missing reference for </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1">'</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">clean</span><span class="p">[</span><span class="n">field</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">|</span> <span class="n">clean</span><span class="p">[</span><span class="n">field</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">reference</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="sa">f</span><span class="s1">'Conflict in </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1">'</span>
+    <span class="n">fixes</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">clean</span><span class="p">[</span><span class="n">field</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">clean</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="n">clean</span><span class="p">[</span><span class="n">field</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">clean</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'line_id'</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">fixes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'values restored'</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span>
+</pre></div>
+</details><div class="out"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>values restored</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>age</th>
+      <td>102</td>
+    </tr>
+    <tr>
+      <th>gender</th>
+      <td>45</td>
+    </tr>
+    <tr>
+      <th>cost_usd</th>
+      <td>75</td>
+    </tr>
+    <tr>
+      <th>category</th>
+      <td>96</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="result"><p>The 102 age repairs cover 80 gaps and 22 values of 209. The cost rule relies on stable prices in this snapshot. For changing costs the lookup would need an effective date.</p></div><a class="top" href="#top">Back to top ↑</a></section><section id="step5"><h2>05   Investigate outliers</h2>
+<p>The interquartile range (IQR) spans the 25th to 75th percentiles. Flag observations more than 1.5 IQR outside this interval. Repeat the sales test inside each category to check whether the product mix explains the flags.</p><details><summary>Show Python code</summary><div class="highlight"><pre><span></span><span class="n">ink</span><span class="p">,</span> <span class="n">teal</span><span class="p">,</span> <span class="n">gold</span><span class="p">,</span> <span class="n">blue</span> <span class="o">=</span> <span class="s1">'#18354b'</span><span class="p">,</span> <span class="s1">'#087b72'</span><span class="p">,</span> <span class="s1">'#be572a'</span><span class="p">,</span> <span class="s1">'#336bad'</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">'whitegrid'</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">0.96</span><span class="p">,</span> <span class="n">rc</span><span class="o">=</span><span class="p">{</span>
+    <span class="s1">'axes.spines.top'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">'axes.spines.right'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">'axes.spines.left'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">'axes.edgecolor'</span><span class="p">:</span> <span class="s1">'#dbe3e7'</span><span class="p">,</span> <span class="s1">'grid.color'</span><span class="p">:</span> <span class="s1">'#ebf0f1'</span><span class="p">,</span> <span class="s1">'axes.titleweight'</span><span class="p">:</span> <span class="s1">'bold'</span><span class="p">,</span>
+    <span class="s1">'axes.titlecolor'</span><span class="p">:</span> <span class="n">ink</span><span class="p">,</span> <span class="s1">'axes.labelcolor'</span><span class="p">:</span> <span class="n">ink</span><span class="p">,</span> <span class="s1">'xtick.color'</span><span class="p">:</span> <span class="n">ink</span><span class="p">,</span> <span class="s1">'ytick.color'</span><span class="p">:</span> <span class="n">ink</span><span class="p">,</span>
+    <span class="s1">'axes.titlepad'</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s1">'figure.dpi'</span><span class="p">:</span> <span class="mi">105</span><span class="p">,</span> <span class="s1">'axes.grid.axis'</span><span class="p">:</span> <span class="s1">'y'</span>
+<span class="p">})</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="n">filename</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+
+<span class="n">numeric</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'age'</span><span class="p">,</span> <span class="s1">'sales_usd'</span><span class="p">,</span> <span class="s1">'cost_usd'</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fences</span><span class="p">(</span><span class="n">series</span><span class="p">):</span>
+    <span class="n">q1</span><span class="p">,</span> <span class="n">q3</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">quantile</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">q1</span> <span class="o">-</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span><span class="p">),</span> <span class="n">q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">flagged</span><span class="p">(</span><span class="n">series</span><span class="p">):</span>
+    <span class="k">return</span> <span class="o">~</span><span class="n">series</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="o">*</span><span class="n">fences</span><span class="p">(</span><span class="n">series</span><span class="p">))</span>
+
+<span class="n">outliers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="p">[</span><span class="o">*</span><span class="n">fences</span><span class="p">(</span><span class="n">clean</span><span class="p">[</span><span class="n">c</span><span class="p">]),</span> <span class="n">flagged</span><span class="p">(</span><span class="n">clean</span><span class="p">[</span><span class="n">c</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()]</span>
+                         <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numeric</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'lower'</span><span class="p">,</span> <span class="s1">'upper'</span><span class="p">,</span> <span class="s1">'flagged'</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
+<span class="n">outliers</span><span class="p">[</span><span class="s1">'decision'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'retain'</span>
+<span class="n">display</span><span class="p">(</span><span class="n">outliers</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">outliers</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'outliers.csv'</span><span class="p">)</span>
+<span class="n">within</span> <span class="o">=</span> <span class="n">clean</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'category'</span><span class="p">,</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sales_usd</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">flagged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Price flags within categories:'</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">within</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">clean</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">'category'</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">'sales_usd'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#88c8ba'</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="mf">0.47</span><span class="p">,</span> <span class="n">fliersize</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xscale</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">'Sales per item in USD (log scale)'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+       <span class="n">title</span><span class="o">=</span><span class="s1">'Bikes and accessories occupy different price ranges'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">save</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="s1">'price_ranges.png'</span><span class="p">)</span>
+</pre></div>
+</details><pre class="stream">Price flags within categories: 295</pre><div class="out"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lower</th>
+      <th>upper</th>
+      <th>flagged</th>
+      <th>decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>age</th>
+      <td>9.50</td>
+      <td>77.50</td>
+      <td>127.0</td>
+      <td>retain</td>
+    </tr>
+    <tr>
+      <th>sales_usd</th>
+      <td>-68.51</td>
+      <td>127.49</td>
+      <td>5414.0</td>
+      <td>retain</td>
+    </tr>
+    <tr>
+      <th>cost_usd</th>
+      <td>-53.07</td>
+      <td>93.43</td>
+      <td>5295.0</td>
+      <td>retain</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="05   Investigate outliers" src="data:image/png;base64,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"><div class="result"><p>Price flags fell from <strong>5,414 to 295</strong> when products were compared within categories. Retain high bike sales because the price range is plausible and the source check below verifies the amounts. Retain costs and ages because they match the catalogue and buyer records. A global cap would understate revenue.</p></div><a class="top" href="#top">Back to top ↑</a></section><section id="step6"><h2>06   Verify and export</h2>
+<p>Type accuracy is the percentage of the ten fields that match the declared pandas types. Reconcile every row and compare the saved CSV with the original undamaged table using its SHA-256 fingerprint.</p><details><summary>Show Python code</summary><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+
+<span class="n">after</span> <span class="o">=</span> <span class="n">quality</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">audit</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'Rows'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="s1">'Null cells'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+            <span class="s1">'Duplicate rows'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s1">'Invalid non-null cells'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">audit</span><span class="o">.</span><span class="n">invalid_non_null</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+            <span class="s1">'Correct types (%)'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">audit</span><span class="o">.</span><span class="n">type_ok</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)}</span>
+<span class="n">comparison</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Before'</span><span class="p">:</span> <span class="n">summary</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">before</span><span class="p">),</span> <span class="s1">'After'</span><span class="p">:</span> <span class="n">summary</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">after</span><span class="p">)})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">comparison</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">rejected</span><span class="p">)</span> <span class="o">+</span> <span class="n">duplicates</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">clean</span><span class="o">.</span><span class="n">line_id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">clean</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">after</span><span class="o">.</span><span class="n">type_ok</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">after</span><span class="o">.</span><span class="n">invalid_non_null</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">clean</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'order_id'</span><span class="p">)</span><span class="o">.</span><span class="n">customer_id</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span>
+
+<span class="n">csv_path</span> <span class="o">=</span> <span class="n">OUT</span> <span class="o">/</span> <span class="s1">'cleaned_sales.csv'</span>
+<span class="n">clean</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="s1">'</span><span class="si">%.4f</span><span class="s1">'</span><span class="p">,</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">reference_hash</span> <span class="o">=</span> <span class="s1">'f2eb0d72cd23a66240506f07ebb06a4df13f5b618f69001cb485922dad0a71a2'</span>
+<span class="k">assert</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">csv_path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">==</span> <span class="n">reference_hash</span>
+<span class="n">check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_path</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">'customer_id'</span><span class="p">:</span> <span class="s1">'string'</span><span class="p">},</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s1">'order_date'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">check</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span> <span class="ow">and</span> <span class="n">check</span><span class="o">.</span><span class="n">line_id</span><span class="o">.</span><span class="n">is_unique</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'All original lines recovered. Revenue in USD: </span><span class="si">{</span><span class="n">check</span><span class="o">.</span><span class="n">sales_usd</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s1">,.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">comparison</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'before_after.csv'</span><span class="p">)</span>
+<span class="n">after</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s1">'quality_after.csv'</span><span class="p">)</span>
+</pre></div>
+</details><pre class="stream">All original lines recovered. Revenue in USD: 8,802,690.07</pre><div class="out"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Rows</th>
+      <td>28958.0</td>
+      <td>28786.0</td>
+    </tr>
+    <tr>
+      <th>Null cells</th>
+      <td>312.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>Duplicate rows</th>
+      <td>140.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>Invalid non-null cells</th>
+      <td>1258.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>Correct types (%)</th>
+      <td>50.0</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="result"><p>The clean table contains <strong>28,786 original lines</strong>, with no missing cells or duplicate keys. Removing 140 copies and setting aside 32 invalid records accounts for the entire input. The fingerprint checks this specific exercise. Future exports would need new controls.</p>
+<p><strong>Next step.</strong> Use the validated table in Task 1. For a recurring export, reject duplicate keys when files arrive and check new date patterns with the supplier.</p>
+<p><strong>Source.</strong> <a href="https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works/data-warehouse-install-script">Microsoft AdventureWorks</a>, MIT sample. The extraction and error generator are in the sources directory.</p></div><a class="top" href="#top">Back to top ↑</a></section></main></body></html>

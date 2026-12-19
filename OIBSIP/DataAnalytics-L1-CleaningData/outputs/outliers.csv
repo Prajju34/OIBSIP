@@ -1,0 +1,4 @@
+,lower,upper,flagged,decision
+age,9.5,77.5,127.0,retain
+sales_usd,-68.51,127.49000000000001,5414.0,retain
+cost_usd,-53.07269999999999,93.4313,5295.0,retain

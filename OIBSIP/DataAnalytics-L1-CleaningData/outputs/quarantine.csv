@@ -1,0 +1,33 @@
+line_id,order_id,order_date,customer_id,age,gender,product,category,sales_usd,cost_usd,reason
+SO90008-01,SO90008,2013-06-07,13410,52,Female,Water Bottle - 30 oz.,Accessories,-5.0,1.8663,nonpositive_sales
+SO90020-01,SO90020,2013-08-28,,49,Male,Fender Set - Mountain,Accessories,21.98,8.2205,unknown_buyer
+SO90024-01,SO90024,2013-08-23,25043,33,Male,HL Road Tire,Accessories,,12.1924,missing_sales
+SO90007-01,SO90007,31/02/2013,28687,32,Male,Touring Tire,Accessories,28.99,10.8423,bad_date
+SO90006-01,SO90006,31/02/2013,27180,31,Male,"Short-Sleeve Classic Jersey, M",Clothing,53.99,41.5723,bad_date
+SO90001-01,SO90001,31/02/2013,12397,38,Male,"Mountain-200 Silver, 38",Bikes,2319.99,1265.6195,bad_date
+SO90013-01,SO90013,2013-08-05,26689,44,Male,Touring Tire Tube,Accessories,-5.0,1.8663,nonpositive_sales
+SO90010-01,SO90010,2013-03-21,22486,43,Male,Road Bottle Cage,Accessories,-5.0,3.3623,nonpositive_sales
+SO90005-01,SO90005,31/02/2013,21059,41,Female,"Road-750 Black, 44",Bikes,539.99,343.6496,bad_date
+SO90012-01,SO90012,2013-03-02,16237,51,Female,"Road-250 Black, 44",Bikes,-5.0,1554.9479,nonpositive_sales
+SO90025-01,SO90025,2013-08-04,24782,36,Female,Touring Tire,Accessories,,10.8423,missing_sales
+SO90019-01,SO90019,2013-04-13,,41,Male,Mountain Bottle Cage,Accessories,9.99,3.7363,unknown_buyer
+SO90002-01,SO90002,31/02/2013,17082,34,Female,AWC Logo Cap,Clothing,8.99,6.9223,bad_date
+SO90031-01,SO90031,2013-11-21,19174,34,Female,"Road-350-W Yellow, 48",Bikes,,1082.51,missing_sales
+SO90011-01,SO90011,2013-10-10,25517,32,Female,"Sport-100 Helmet, Blue",Accessories,-5.0,13.0863,nonpositive_sales
+SO90030-01,SO90030,2013-01-29,16041,47,Male,"Sport-100 Helmet, Red",Accessories,,13.0863,missing_sales
+SO90023-01,SO90023,2013-06-27,,50,Male,"Sport-100 Helmet, Red",Accessories,34.99,13.0863,unknown_buyer
+SO90027-01,SO90027,2013-09-05,11682,33,Female,Mountain Tire Tube,Accessories,,1.8663,missing_sales
+SO90029-01,SO90029,2013-05-01,12149,38,Female,HL Mountain Tire,Accessories,,13.09,missing_sales
+SO90015-01,SO90015,2013-11-09,17458,48,Male,"Mountain-200 Black, 42",Bikes,-5.0,1251.9813,nonpositive_sales
+SO90017-01,SO90017,2013-12-24,,54,Male,Mountain Tire Tube,Accessories,4.99,1.8663,unknown_buyer
+SO90018-01,SO90018,2013-10-18,,37,Male,LL Road Tire,Accessories,21.49,8.0373,unknown_buyer
+SO90021-01,SO90021,2013-09-03,,48,Male,Road Tire Tube,Accessories,3.99,1.4923,unknown_buyer
+SO90022-01,SO90022,2013-07-28,,46,Female,Water Bottle - 30 oz.,Accessories,4.99,1.8663,unknown_buyer
+SO90014-01,SO90014,2013-11-06,13248,56,Female,Mountain Bottle Cage,Accessories,-5.0,3.7363,nonpositive_sales
+SO90026-01,SO90026,2013-12-25,25610,34,Female,"Road-750 Black, 48",Bikes,,343.6496,missing_sales
+SO90004-01,SO90004,31/02/2013,14612,39,Male,Mountain Tire Tube,Accessories,4.99,1.8663,bad_date
+SO90003-01,SO90003,31/02/2013,29079,32,Male,Road Tire Tube,Accessories,3.99,1.4923,bad_date
+SO90000-01,SO90000,31/02/2013,18138,53,Male,Fender Set - Mountain,Accessories,21.98,8.2205,bad_date
+SO90009-01,SO90009,2013-01-28,20200,49,Male,"Road-250 Black, 58",Bikes,-5.0,1554.9479,nonpositive_sales
+SO90016-01,SO90016,2013-10-09,,52,Male,Fender Set - Mountain,Accessories,21.98,8.2205,unknown_buyer
+SO90028-01,SO90028,2013-12-19,22534,33,Female,Road Tire Tube,Accessories,,1.4923,missing_sales

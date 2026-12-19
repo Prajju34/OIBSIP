@@ -1,0 +1,6 @@
+,Before,After
+Rows,28958.0,28786.0
+Null cells,312.0,0.0
+Duplicate rows,140.0,0.0
+Invalid non-null cells,1258.0,0.0
+Correct types (%),50.0,100.0

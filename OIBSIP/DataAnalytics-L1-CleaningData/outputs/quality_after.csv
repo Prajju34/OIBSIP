@@ -1,0 +1,11 @@
+,nulls,actual,target,type_ok,invalid_non_null
+line_id,0,string,string,True,0
+order_id,0,string,string,True,0
+order_date,0,datetime64[ns],datetime64[ns],True,0
+customer_id,0,string,string,True,0
+age,0,int64,int64,True,0
+gender,0,category,category,True,0
+product,0,string,string,True,0
+category,0,category,category,True,0
+sales_usd,0,float64,float64,True,0
+cost_usd,0,float64,float64,True,0

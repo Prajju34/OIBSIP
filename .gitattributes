@@ -1,0 +1,4 @@
+*.csv text eol=lf
+*.ipynb text eol=lf
+*.png binary
+*.gz binary
